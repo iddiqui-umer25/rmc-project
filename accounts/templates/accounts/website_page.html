@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RMC - Your Zesty Lemon Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .text-shadow-custom { text-shadow: 2px 2px 4px rgba(0,0,0,.7); }
+  </style>
+</head>
+<body class="bg-zinc-900 text-gray-200">
+
+  <!-- Header Section -->
+  <header class="bg-zinc-800 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center sm:items-stretch">
+      <a href="#" class="flex items-center space-x-2 text-2xl font-bold text-yellow-400 mb-4 sm:mb-0">
+        <svg class="w-8 h-8 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-6h-2v6zm2-8h-2V7h2v2z"/>
+        </svg>
+        <span>RMC</span>
+      </a>
+
+      <nav class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-8 text-center">
+  <a href="#home" class="hover:text-yellow-400 transition-colors duration-300">Home</a>
+  <a href="#products" class="hover:text-yellow-400 transition-colors duration-300">Products</a>
+  <a href="#process" class="hover:text-yellow-400 transition-colors duration-300">Our Process</a>
+  <a href="#about" class="hover:text-yellow-400 transition-colors duration-300">About Us</a>
+  <a href="#contact" class="hover:text-yellow-400 transition-colors duration-300">Contact</a>
+
+  <!-- Signup button with Django URL -->
+  <a href="{% url 'login' %}" 
+     class="bg-yellow-400 text-zinc-900 font-bold py-2 px-6 rounded-full hover:bg-yellow-500 transition transform hover:scale-105">
+     Sign in
+  </a>
+</nav>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+      <!-- Local Background Image --> 
+      <img src="{% static 'images/lemon1.jpg' %}" alt="Fresh lemons on a tree branch"
+           class="absolute inset-0 object-cover w-full h-full opacity-70">
+
+      <div class="relative z-10 px-6">
+        <h1 class="text-5xl md:text-7xl font-bold text-yellow-300 mb-4 animate-fade-in-down text-shadow-custom">
+          Zesty Lemons, Unmatched Quality.
+        </h1>
+        <p class="text-xl md:text-2xl max-w-2xl mx-auto text-gray-300 mb-8 animate-fade-in-up text-shadow-custom">
+          We bring you the finest, hand-picked lemons for all your culinary needs.
+        </p>
+        <a href="#products" class="bg-yellow-400 text-zinc-900 font-bold py-3 px-8 rounded-full text-lg hover:bg-yellow-500 transition-colors duration-300 transform hover:scale-105 inline-block">
+          Explore Our Products
+        </a>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-10 sm:py-20 bg-zinc-800">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center text-yellow-400 mb-8 sm:mb-12">Our Products</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Product Card 1 -->
+          <div class="bg-zinc-700 rounded-2xl shadow-lg p-6 text-center">
+            <img src="{% static 'images/lemon2.jpg' %}" alt="Fresh Lemons"
+                 class="w-full h-48 object-cover rounded-xl mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-yellow-400 mb-2">Fresh Lemons</h3>
+            <p class="text-gray-400 mb-4">Hand-picked from our farms, perfect for any recipe.</p>
+            <button class="bg-yellow-400 text-zinc-900 font-bold py-2 px-6 rounded-full hover:bg-yellow-500 transition">Buy Now</button>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div class="bg-zinc-700 rounded-2xl shadow-lg p-6 text-center">
+            <img src="{% static 'images/lemon3.jpg' %}" alt="Lemon Juice"
+                 class="w-full h-48 object-cover rounded-xl mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-yellow-400 mb-2">Organic Lemon Juice</h3>
+            <p class="text-gray-400 mb-4">Freshly squeezed juice, ready to use.</p>
+            <button class="bg-yellow-400 text-zinc-900 font-bold py-2 px-6 rounded-full hover:bg-yellow-500 transition">Buy Now</button>
+          </div>
+
+          <!-- Product Card 3 -->
+          <div class="bg-zinc-700 rounded-2xl shadow-lg p-6 text-center">
+            <img src="{% static 'images/lemon3.jpg' %}" alt="Lemon Zest"
+                 class="w-full h-48 object-cover rounded-xl mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-yellow-400 mb-2">Lemon Zest</h3>
+            <p class="text-gray-400 mb-4">Dried zest for a burst of aroma in your dishes.</p>
+            <button class="bg-yellow-400 text-zinc-900 font-bold py-2 px-6 rounded-full hover:bg-yellow-500 transition">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Process Section -->
+    <section id="process" class="py-10 sm:py-20 bg-zinc-900">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 sm:mb-12">Our Commitment to Quality</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          <div class="p-4 sm:p-6">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h-2v-2h4v8z"/></svg>
+            <h3 class="text-lg sm:text-xl font-bold text-yellow-400 mb-2">Sustainable Farming</h3>
+            <p class="text-gray-400">We use eco-friendly methods to protect the environment.</p>
+          </div>
+          <div class="p-4 sm:p-6">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M21 6h-7.5l-2.43 2.57-.07.08-1.5-1.5L9.5 8.5l.5-1.5L6 3H3c-1.1 0-2 .9-2 2v13c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM3 18V6h3.59L6 6.41V18H3zm18 0H9.41L8.5 17.09V18h-2l-1.5-1.5L8 14.5l1.5-1.5.5.5 1.5-1.5L14 14.5l-1.5 1.5.5.5 1.5-1.5L16.5 17l-1.5-1.5L16 14.5l1.5-1.5.5.5 1.5-1.5L20 12.5V18h1z"/></svg>
+            <h3 class="text-lg sm:text-xl font-bold text-yellow-400 mb-2">Hand-Picked Freshness</h3>
+            <p class="text-gray-400">Our lemons are hand-picked at peak ripeness for maximum flavor.</p>
+          </div>
+          <div class="p-4 sm:p-6">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v6h-2z"/></svg>
+            <h3 class="text-lg sm:text-xl font-bold text-yellow-400 mb-2">Quality Assurance</h3>
+            <p class="text-gray-400">Every lemon goes through rigorous quality checks before it ships.</p>
+          </div>
+          <div class="p-4 sm:p-6">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            <h3 class="text-lg sm:text-xl font-bold text-yellow-400 mb-2">Fast Delivery</h3>
+            <p class="text-gray-400">We ensure your order arrives fresh and on time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-10 sm:py-20 bg-zinc-800">
+      <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-6 sm:gap-10">
+        <div class="md:w-1/2 mb-6 md:mb-0">
+          <img src="{% static 'images/farm.jpg' %}" alt="RMC Lemon Farm" class="rounded-2xl shadow-lg w-full">
+        </div>
+        <div class="md:w-1/2">
+          <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4 sm:mb-6">About RMC</h2>
+          <p class="text-gray-300 mb-4">
+            RMC is a family-owned company dedicated to providing the highest quality lemons. Our farms are located in the heart of prime lemon-growing regions, where we use sustainable practices to ensure every fruit is bursting with flavor and nutrients. We believe in quality from farm to table.
+          </p>
+          <p class="text-gray-300">
+            Our mission is to share the natural goodness of lemons with the world. We take pride in our process, ensuring that every lemon we sell meets the highest standards of freshness and taste.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-10 sm:py-20 bg-zinc-900">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-6">Get in Touch</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-10">
+          Have a question or want to place a large order? Fill out the form below and we'll get back to you shortly.
+        </p>
+
+        <form class="max-w-xl mx-auto space-y-4">
+          <input type="text" placeholder="Your Name" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          <input type="email" placeholder="Your Email" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          <textarea placeholder="Your Message" rows="4" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+          <button type="submit" class="bg-yellow-400 text-zinc-900 font-bold py-3 px-10 rounded-full hover:bg-yellow-500 transition-colors duration-300">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="bg-zinc-800 py-8 text-center text-gray-500">
+    <div class="container mx-auto px-6">
+      <p>&copy; 2024 RMC. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

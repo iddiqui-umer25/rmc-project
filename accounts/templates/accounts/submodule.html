@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sub Module</title>
+  <link href="https://cdn.jsdelivr.net/npm/tabulator-tables@5.4.4/dist/css/tabulator.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@5.4.4/dist/js/tabulator.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white min-h-screen p-8">
+  <div class="max-w-5xl mx-auto">
+
+    <h2 class="text-3xl font-extrabold tracking-tight text-center mb-4">
+      <span class="text-yellow-400">Main</span> Sub Module
+    </h2>
+
+    <div class="bg-zinc-900/80 backdrop-blur rounded-2xl shadow-xl ring-1 ring-zinc-800 p-4 mb-6">
+      <div id="submodule-table"></div>
+    </div>
+
+    <div class="flex justify-center">
+      <button id="add-row"
+        class="px-6 py-2 rounded-2xl bg-yellow-400 text-black font-semibold shadow hover:shadow-lg active:scale-[.98]">
+        + Add New Sub Module
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const tableData = [
+      {% for r in rows %}
+        { scode: "{{ r.scode }}", descr: "{{ r.descr }}", stats: "{{ r.stats }}" },
+      {% endfor %}
+    ];
+
+    const statusFormatter = (cell) => {
+      const ok = cell.getValue() === "E";
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold
+              ${ok ? 'bg-green-500/20 text-green-300 ring-1 ring-green-500/30'
+                   : 'bg-red-500/20 text-red-300 ring-1 ring-red-500/30'}">${ok?'Enable':'Disable'}</span>`;
+    };
+
+    const table = new Tabulator("#submodule-table", {
+      data: tableData,
+      layout: "fitColumns",
+      maxHeight: "480px",
+      columnMinWidth: 140,
+      pagination: "local",
+      paginationSize: 10,
+      placeholder: "No records yet. Click “Add New Sub Module”.",
+      columns: [
+        { title: "Code", field: "scode", visible: false },
+        { title: "Module Name", field: "descr", editor: "input", minWidth: 260,
+          headerHozAlign: "left",
+          validator: ["required"],
+          formatter: (cell) => `<span class="font-medium">${cell.getValue() || ''}</span>` },
+        { title: "Status", field: "stats", editor: "list",
+          editorParams: { values: { "E":"Enable", "D":"Disable" }, clearable: false },
+          formatter: statusFormatter, hozAlign: "center", width: 160 },
+      ],
+      rowFormatter: (row) => row.getElement().classList.add("hover:bg-zinc-800/50"),
+    });
+
+    function save(payload){
+      return fetch("{% url 'update_submodule' %}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+        body: JSON.stringify(payload)
+      }).then(r => r.json());
+    }
+
+    // Save on edit — only when name present (no blanks)
+    table.on("cellEdited", function(cell){
+      const row = cell.getRow();
+      const { scode, descr, stats } = row.getData();
+      const name = (descr || "").trim();
+      if (!name) {
+        if (cell.getField() === "descr") alert("Module Name cannot be blank.");
+        else { row.update({ stats: "E" }); alert("Please enter Module Name first."); }
+        return;
+      }
+      save({ scode, descr: name, stats })
+        .then(data => {
+          if (!data.success) throw new Error(data.error || "Save failed");
+          if (data.created && data.scode) row.update({ scode: data.scode });
+        })
+        .catch(err => { console.error(err); alert("Couldn't save changes."); });
+    });
+
+    // Add row — server call tab hoga jab user naam likhega
+    document.getElementById("add-row").addEventListener("click", function(){
+      const rc = table.addRow({ descr: "", stats: "E" }, true);
+      try { rc.getCell("descr").edit(); } catch {}
+    });
+  </script>
+</body>
+</html>

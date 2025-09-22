@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white flex">
+
+  <!-- Sidebar -->
+  <div class="bg-zinc-900 w-64 min-h-screen p-4">
+    <h2 class="text-yellow-400 font-bold text-xl mb-6">My App</h2>
+    <ul class="space-y-3">
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">dashboard</span> Dashboard
+      </a></li>
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">link</span> Report
+      </a></li>
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">info</span> About
+      </a></li>
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">event</span> Events
+      </a></li>
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">settings</span> Service
+      </a></li>
+      <li><a href="#" class="flex items-center p-2 rounded-lg hover:bg-yellow-500 hover:text-black transition">
+        <span class="material-icons mr-2">contacts</span> Contact
+      </a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-8 bg-zinc-800">
+    <h2 class="text-2xl font-bold text-yellow-400 mb-6">All Users Report</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="table-auto w-full border border-gray-700 rounded-lg">
+        <thead class="bg-yellow-400 text-black">
+          <tr>
+            <th class="px-4 py-2">Username</th>
+            <th class="px-4 py-2">Department</th>
+            <th class="px-4 py-2">Password</th>
+            <th class="px-4 py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr class="border-b border-gray-700 hover:bg-zinc-700">
+            <td class="px-4 py-2">{{ u.descr }}</td>
+            <td class="px-4 py-2">{{ u.dept }}</td>
+            <td class="px-4 py-2">{{ u.paswd }}</td>
+            <td class="px-4 py-2 text-green-400">Enable</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center py-4 text-gray-400">No users found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</body>
+</html>

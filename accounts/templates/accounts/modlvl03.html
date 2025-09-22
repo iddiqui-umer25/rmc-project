@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level-03 Modules</title>
+  <link href="https://cdn.jsdelivr.net/npm/tabulator-tables@5.4.4/dist/css/tabulator.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@5.4.4/dist/js/tabulator.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white min-h-screen p-8">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl font-extrabold tracking-tight text-center mb-4">
+      <span class="text-yellow-400">Main</span> Level-03
+    </h2>
+
+    <div class="bg-zinc-900/80 backdrop-blur rounded-2xl shadow-xl ring-1 ring-zinc-800 p-4 mb-6">
+      <div id="table03"></div>
+    </div>
+
+    <div class="flex justify-center">
+      <button id="add-row" class="px-6 py-2 rounded-2xl bg-yellow-400 text-black font-semibold shadow hover:shadow-lg active:scale-[.98]">
+        + Add New
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Data
+    const ROWS = [
+      {% for r in rows %}
+        { tcode:"{{ r.tcode }}", descr:"{{ r.descr }}", mcode:"{{ r.mcode }}", scode:"{{ r.scode }}", stats:"{{ r.stats }}" },
+      {% endfor %}
+    ];
+
+    // LOV data (code -> label)
+    const MARR = JSON.parse('{{ mopts_json|escapejs }}'); // [{mcode, descr}]
+    const SARR = JSON.parse('{{ sopts_json|escapejs }}'); // [{scode, descr}]
+    const mMap = Object.fromEntries(MARR.map(o => [o.mcode, o.descr]));
+    const sMap = Object.fromEntries(SARR.map(o => [o.scode, o.descr]));
+
+    const badge = (ok, label) =>
+      `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold
+      ${ok ? 'bg-green-500/20 text-green-300 ring-1 ring-green-500/30'
+           : 'bg-red-500/20 text-red-300 ring-1 ring-red-500/30'}">${label}</span>`;
+
+    const table = new Tabulator("#table03", {
+      data: ROWS,
+      layout: "fitColumns",
+      maxHeight: "520px",
+      pagination: "local",
+      paginationSize: 10,
+      placeholder: "No records yet. Click + Add New.",
+      columns: [
+        { title: "TCode", field: "tcode", visible: false }, // auto-generated, hidden
+
+        { title: "Module Name", field: "descr", editor: "input", minWidth: 240,
+          validator: ["required"],
+          formatter: c => `<span class="font-medium">${c.getValue()||''}</span>` },
+
+        // mcode LOV: show description, store code
+        { title: "Parent Module", field: "mcode", editor: "list", width: 220, hozAlign:"left",
+          editorParams: { values: mMap, clearable: false },
+          formatter: c => mMap[c.getValue()] || "" },
+
+        // scode LOV: show description, store code
+        { title: "Sub Module", field: "scode", editor: "list", width: 220, hozAlign:"left",
+          editorParams: { values: sMap, clearable: false },
+          formatter: c => sMap[c.getValue()] || "" },
+
+        { title: "Status", field: "stats", width: 140, hozAlign:"center", editor:"list",
+          editorParams: { values: { "E":"Enable", "D":"Disable" }, clearable: false },
+          formatter: c => badge(c.getValue()==="E", c.getValue()==="E"?"Enable":"Disable") },
+      ],
+      rowFormatter: r => r.getElement().classList.add("hover:bg-zinc-800/50"),
+    });
+
+    // small helper to make a safe fname
+    const slug = s => (s || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '');
+
+    function save(payload){
+      const url = "{% url 'update_modlvl03' %}";
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+        body: JSON.stringify(payload)
+      }).then(async (r) => {
+        if (!r.ok) {
+          const txt = await r.text();
+          throw new Error(`HTTP ${r.status}: ${txt.slice(0,200)}`);
+        }
+        return r.json();
+      });
+    }
+
+    function trySaveRow(row){
+  const d = row.getData();
+  const name = (d.descr||"").trim();
+  if (!name || !d.mcode || !d.scode) return;
+
+  const payload = {
+    tcode: d.tcode,
+    descr: name,
+    mcode: d.mcode,
+    scode: d.scode,
+    stats: d.stats || "E"
+  };
+
+  save(payload)
+    .then(res => {
+      if(!res.success) throw new Error(res.error||"Save failed");
+      if(res.tcode) row.update({ tcode: res.tcode });
+    })
+    .catch(err => { console.error(err); alert("Couldn't save. " + err.message); });
+}
+
+    // Save whenever any cell changes AND required fields are filled
+    table.on("cellEdited", function(cell){
+      trySaveRow(cell.getRow());
+    });
+
+    // Add row (no immediate server call)
+    document.getElementById("add-row").addEventListener("click", function(){
+      const rc = table.addRow({ descr: "", mcode: "", scode: "", stats: "E" }, true);
+      try { rc.getCell("descr").edit(); } catch {}
+    });
+  </script>
+</body>
+</html>
